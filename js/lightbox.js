@@ -41,7 +41,7 @@
   items.forEach(function (item) {
     item.setAttribute('tabindex', '0');
     item.setAttribute('role', 'button');
-    item.style.cursor = 'zoom-in';
+    item.style.cursor = 'pointer';
     item.addEventListener('click', function () { open(item); });
     item.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(item); }

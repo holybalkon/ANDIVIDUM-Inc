@@ -349,7 +349,7 @@ ${noindex ? '<meta name="robots" content="noindex"/>' : ''}
 </head>`;
 }
 
-function pageHero({ eyebrow, title, intro, img = 'hero-summer.jpg', crumbs = [] }) {
+function pageHero({ eyebrow, title, intro, img = 'hero-summer.jpg', crumbs = [], actions = '' }) {
   const trail = crumbs.length
     ? `<nav aria-label="Breadcrumb" class="rf-crumbs">${crumbs
         .map(([l, h], i) => `${i ? '<span aria-hidden="true">/</span>' : ''}${h ? `<a href="${h}">${l}</a>` : `<span aria-current="page">${l}</span>`}`)
@@ -361,7 +361,7 @@ function pageHero({ eyebrow, title, intro, img = 'hero-summer.jpg', crumbs = [] 
 ${trail}
 <span class="rf-hero-pill">${eyebrow}</span>
 <h1>${title}</h1>
-${intro ? `<p class="lead">${intro}</p>` : ''}
+${intro ? `<p class="lead">${intro}</p>` : ''}${actions ? `\n<div class="rf-hero-actions">${actions}</div>` : ''}
 </div></section>`;
 }
 
@@ -653,43 +653,114 @@ ${sec(`<div class="rf-grid c3">${[
 
 // Contact
 const mapQuery = encodeURIComponent(`${SITE.street}, ${SITE.city}, ${SITE.region} ${SITE.postal}`);
-const infoIc = (d) => `<span class="rf-info-ic"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">${d}</svg></span>`;
+const fullAddress = `${SITE.street}, ${SITE.city}, ${SITE.region} ${SITE.postal}, Canada`;
+const directionsUrl = `https://www.google.com/maps/dir/?api=1&amp;destination=${mapQuery}`;
+const ctIc = (d) => `<svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const IC = {
+  phone: '<path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>',
+  mail: '<path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>',
+  pin: '<path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>',
+  arrow: '<path d="M7 17L17 7M9 7h8v8"/>',
+  upload: '<path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12M7 9l5-5 5 5"/>',
+  copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/>',
+  check: '<path d="M5 13l4 4L19 7"/>',
+  x: '<path d="M6 18L18 6M6 6l12 12"/>',
+};
+const ctMethod = ({ href, icon, label, value, meta, extra = '', ext = false, d = 0 }) =>
+  `<a class="ct-method" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''} data-reveal style="--d:${d}s">
+<span class="ct-method-ic">${ctIc(IC[icon])}</span>
+<span class="ct-method-go" aria-hidden="true">${ctIc(IC.arrow)}</span>
+<span class="ct-method-label">${label}</span>
+<span class="ct-method-value">${value}</span>
+<span class="ct-method-meta">${meta}</span>${extra}${ext ? '<span class="sr-only"> (opens in a new tab)</span>' : ''}
+</a>`;
+const ctField = ({ id, name, label, type = 'text', required = false, auto = '', opt = '', ph = '', err = '' }) =>
+  `<div class="ct-field"><label class="ct-label" for="${id}">${label}${required ? ' <span class="ct-req" aria-hidden="true">*</span>' : opt ? ` <span class="opt">${opt}</span>` : ''}</label><input class="ct-input" id="${id}" name="${name}" type="${type}"${required ? ' required' : ''}${auto ? ` autocomplete="${auto}"` : ''}${ph ? ` placeholder="${ph}"` : ''}${err ? ` data-err="${err}"` : ''} aria-describedby="${id}-err"/><p class="ct-err" id="${id}-err" hidden></p></div>`;
+const topics = ['General question', 'Product information', 'Existing project', 'Studio visit'];
 page({
   file: 'contact.html',
   active: 'contact',
   title: 'Contact ANDIVIDUM INC. | Mississauga, Ontario',
   desc: `Contact ANDIVIDUM INC. at ${SITE.street}, ${SITE.city}. Call ${SITE.phone} or send a message to discuss your aluminum and glass project.`,
-  scripts: ['forms'],
+  scripts: ['forms', 'contact'],
   extraHead: `<script type="application/ld+json">${LD}</script>`,
-  body: `${pageHero({ eyebrow: 'Contact', title: 'Let’s talk about your project', intro: 'Call, email or send a message. We will get back to you as soon as we can.', crumbs: [['Home', 'index.html'], ['Contact', null]] })}
-<section class="rf-gap bg-white"><div class="rf-container grid lg:grid-cols-12 gap-12">
-<div class="lg:col-span-5"><div class="rf-info">
-<div class="rf-info-row">${infoIc('<path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>')}<div><h2 class="text-base">Design Studio &amp; Head Office</h2><p>${SITE.street}<br/>${SITE.city}, ${SITE.region} ${SITE.postal}, Canada</p></div></div>
-<div class="rf-info-row">${infoIc('<path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>')}<div><h2 class="text-base">Phone &amp; email</h2><p><a class="text-ink font-semibold" href="tel:${SITE.tel}">${SITE.phone}</a><br/><a href="mailto:${SITE.email}">${SITE.email}</a></p></div></div>
-<div class="rf-info-row">${infoIc('<path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>')}<div><h2 class="text-base">Hours</h2><p>Monday – Friday: 8:30 AM – 6:00 PM<br/>Saturday: By appointment</p></div></div>
-<div>${rfBtn('request-a-quote.html', 'Request a Quote', 'dark')}</div>
-</div></div>
-<div class="lg:col-span-7">
-<h2 class="rf-h2 mb-2">Send us a message</h2>
-<p class="text-muted text-sm mb-6">Fields marked * are required.</p>
-<div class="rf-form-card">
-<form data-simple-form data-success="contact-success" class="space-y-5" novalidate>
-<div class="grid sm:grid-cols-2 gap-5">
-<div><label class="block text-xs font-bold uppercase tracking-wider mb-2" for="c-name">Name *</label><input class="w-full px-4 py-3 text-sm" id="c-name" name="name" required autocomplete="name"/></div>
-<div><label class="block text-xs font-bold uppercase tracking-wider mb-2" for="c-phone">Phone</label><input class="w-full px-4 py-3 text-sm" id="c-phone" name="phone" type="tel" autocomplete="tel"/></div>
+  body: `${pageHero({
+    eyebrow: 'Contact',
+    title: 'Let’s talk about your project',
+    intro: 'A question about a product, an existing project or a visit to our studio? Call, email or send a message, whichever suits you best.',
+    crumbs: [['Home', 'index.html'], ['Contact', null]],
+    actions: `${rfBtn(`tel:${SITE.tel}`, `Call ${SITE.phone}`)}${rfBtn('#contact-form', 'Send a message', 'light')}`,
+  })}
+<section class="rf-gap bg-white"><div class="rf-container">
+<h2 class="sr-only">Ways to reach us</h2>
+<div class="ct-methods">
+${ctMethod({ href: `tel:${SITE.tel}`, icon: 'phone', label: 'Call us', value: SITE.phone, meta: 'Mon – Fri, 8:30 AM – 6:00 PM', extra: '\n<span class="ct-status" data-open-status hidden></span>' })}
+${ctMethod({ href: `mailto:${SITE.email}`, icon: 'mail', label: 'Email us', value: SITE.email, meta: 'Questions, photos or plans, any time', d: 0.1 })}
+${ctMethod({ href: directionsUrl, icon: 'pin', label: 'Visit the studio', value: SITE.street, meta: `${SITE.city}, ${SITE.region} ${SITE.postal} · by appointment`, ext: true, d: 0.2 })}
+</div></div></section>
+<section class="rf-gap pt-0 bg-white" id="contact-form"><div class="rf-container grid lg:grid-cols-12 gap-12 items-start">
+<div class="lg:col-span-7"><div class="ct-form-card">
+<div class="ct-form-head"><span class="rf-sub">Send a message</span><h2 class="rf-h2" data-split>How can we help?</h2>
+<p>Leave a few details and we will reply by email or phone. Fields marked <span class="ct-req">*</span> are required.</p></div>
+<form data-simple-form data-success="contact-success" class="ct-form" novalidate>
+<fieldset class="ct-field"><legend class="ct-label">What is it about?</legend><div class="ct-chips">
+${topics.map((t, i) => `<label class="ct-chip"><input type="radio" name="topic" value="${t}"${i ? '' : ' checked'}/><span>${t}</span></label>`).join('')}
+</div></fieldset>
+<div class="ct-row">
+${ctField({ id: 'c-name', name: 'name', label: 'Name', required: true, auto: 'name', err: 'Please enter your name.' })}
+${ctField({ id: 'c-phone', name: 'phone', label: 'Phone', type: 'tel', auto: 'tel', opt: 'optional' })}
 </div>
-<div><label class="block text-xs font-bold uppercase tracking-wider mb-2" for="c-email">Email *</label><input class="w-full px-4 py-3 text-sm" id="c-email" name="email" type="email" required autocomplete="email"/></div>
-<div><label class="block text-xs font-bold uppercase tracking-wider mb-2" for="c-msg">Message *</label><textarea class="w-full px-4 py-3 text-sm" id="c-msg" name="message" rows="5" required></textarea></div>
-<div><label class="block text-xs font-bold uppercase tracking-wider mb-2" for="c-file">Photos or plans (optional, max 10 MB)</label><input class="block w-full text-sm" id="c-file" name="file" type="file" accept="image/*,.pdf"/></div>
+${ctField({ id: 'c-email', name: 'email', label: 'Email', type: 'email', required: true, auto: 'email', ph: 'name@example.com', err: 'Please enter your email address.' })}
+<div class="ct-field"><label class="ct-label" for="c-msg">Message <span class="ct-req" aria-hidden="true">*</span></label><textarea class="ct-input" id="c-msg" name="message" rows="5" maxlength="2000" required data-err="Please tell us a little about your project." placeholder="For example: we have a 6 m wide terrace and would like to close it with sliding glass." aria-describedby="c-msg-err c-msg-count"></textarea>
+<div class="ct-hint"><p class="ct-err" id="c-msg-err" hidden></p><span class="ct-count" id="c-msg-count" data-counter-for="c-msg" aria-live="polite">0 / 2000</span></div></div>
+<div class="ct-field"><label class="ct-label" for="c-file">Photos or plans <span class="opt">optional</span></label>
+<div class="ct-drop" data-drop><input id="c-file" name="file" type="file" accept="image/*,.pdf" data-max-mb="10" aria-describedby="c-file-hint c-file-err"/>
+<span class="ct-drop-ic">${ctIc(IC.upload)}</span>
+<span class="ct-drop-body"><span class="ct-drop-t" data-drop-title>Drop a file here or <u>browse</u></span><span class="ct-drop-s" id="c-file-hint" data-drop-sub>JPG, PNG or PDF, up to 10 MB</span></span>
+<button class="ct-drop-clear" type="button" data-drop-clear hidden aria-label="Remove file">${ctIc(IC.x)}</button></div>
+<p class="ct-err" id="c-file-err" hidden></p></div>
 <div class="hidden" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"/></label></div>
-<div class="flex items-start gap-3"><input class="mt-1 rounded text-brand-gold focus:ring-brand-gold h-4 w-4 border-border-subtle" id="c-consent" required type="checkbox"/><label class="text-xs text-muted" for="c-consent">I agree that ANDIVIDUM INC. may use my details to respond to this enquiry. See the <a class="underline" href="privacy.html">Privacy Policy</a>. *</label></div>
-<button class="rf-btn dark" type="submit"><span>Send Message</span>${ARROW}</button>
+<div class="ct-field"><div class="ct-consent"><input id="c-consent" name="consent" required type="checkbox" data-err="Please confirm so we can reply to your enquiry." aria-describedby="c-consent-err"/><label for="c-consent">I agree that ANDIVIDUM INC. may use my details to respond to this enquiry. See the <a href="privacy.html">Privacy Policy</a>. <span class="ct-req" aria-hidden="true">*</span></label></div>
+<p class="ct-err" id="c-consent-err" hidden></p></div>
+<div class="ct-actions"><button class="rf-btn dark" type="submit"><span>Send message</span>${ARROW}</button>
+<p>Need a price? <a href="request-a-quote.html">Use the 3-step quote form</a></p></div>
 </form>
-<div class="hidden p-6 rf-note" id="contact-success" tabindex="-1" role="status"><h3 class="text-xl mb-1">Thank you</h3><p class="text-sm text-muted">Your message has been received. We will get back to you shortly.</p></div>
+<div class="hidden ct-success" id="contact-success" tabindex="-1" role="status">
+<span class="ct-success-ic">${ctIc(IC.check)}</span>
+<h3>Thank you, your message is on its way</h3>
+<p>We have received your message and will get back to you by email or phone. If it is urgent, call us at <a href="tel:${SITE.tel}">${SITE.phone}</a>.</p>
+<div class="acts">${rfBtn('index.html', 'Back to home', 'dark')}<button class="ct-copy" type="button" data-reset-form>Send another message</button></div>
 </div>
-</div>
+</div></div>
+<aside class="lg:col-span-5 ct-aside" aria-label="More ways to get started">
+<div class="rf-aside"><span class="rf-sub on-dark">Planning a project?</span>
+<h3>Get a made-to-measure quote</h3>
+<p>Choose your product, share rough dimensions and your location. It takes about two minutes.</p>
+${rfBtn('request-a-quote.html', 'Request a Quote')}</div>
+<div class="ct-panel"><h3>What happens next</h3>
+<ol class="ct-steps">
+<li><div><b>We read your message</b><span>Our team reviews your question and any photos or plans.</span></div></li>
+<li><div><b>We get back to you</b><span>By email or phone, whichever you prefer.</span></div></li>
+<li><div><b>We plan the next step</b><span>If your project needs it, we arrange a consultation.</span></div></li>
+</ol></div>
+<div class="ct-panel"><h3>Opening hours</h3>
+<span class="ct-status" data-open-status hidden></span>
+<dl class="ct-hours" data-hours>
+<div data-days="1,2,3,4,5"><dt>Monday – Friday</dt><dd>8:30 AM – 6:00 PM</dd></div>
+<div data-days="6"><dt>Saturday</dt><dd>By appointment</dd></div>
+<div data-days="0"><dt>Sunday</dt><dd>Closed</dd></div>
+</dl></div>
+</aside>
 </div></section>
-<section class="border-t border-[#e6e6e6]"><iframe title="Map showing the ANDIVIDUM INC. office" class="w-full h-[380px] border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${mapQuery}&output=embed"></iframe></section>`,
+<section class="rf-gap pt-0 bg-white"><div class="rf-container"><div class="ct-map" data-reveal>
+<div class="ct-map-card"><span class="rf-sub">Our studio</span>
+<h2>Design Studio &amp; Head Office</h2>
+<address>${SITE.street}<br/>${SITE.city}, ${SITE.region} ${SITE.postal}, Canada</address>
+<p class="meta">Visits are by appointment. Please call or send a message first.</p>
+<div class="acts"><a class="rf-btn dark" href="${directionsUrl}" target="_blank" rel="noopener"><span>Get directions</span><span class="sr-only"> (opens in a new tab)</span>${ARROW}</a>
+<button class="ct-copy" type="button" data-copy="${fullAddress}">${ctIc(IC.copy)}<span data-copy-label>Copy address</span></button></div></div>
+<iframe title="Map showing the ANDIVIDUM INC. office" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${mapQuery}&output=embed"></iframe>
+</div></div></section>`,
 });
 
 // Legal
