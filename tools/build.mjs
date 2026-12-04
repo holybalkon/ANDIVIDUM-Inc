@@ -27,7 +27,7 @@ const SITE = {
 
 // ---------- assets reused from the existing home page ----------
 const indexSrc = read('index.html');
-const LOGO = (indexSrc.match(/<img alt="ANDIVIDUM INC\. Luxury Aluminum Structures"[^>]*src="([^"]+)"/) || [])[1];
+const LOGO = 'img/logo.png';
 const cardImgs = [...indexSrc.matchAll(/class="rf-svc-img"><img[^>]*src="([^"]+)"/g)].map((m) => m[1]);
 
 // ---------- product data ----------
@@ -207,7 +207,7 @@ function header(active) {
     link('Home', 'index.html', 'home'),
     `<div class="relative group py-2" data-purpose="navigation-dropdown">
 <a class="inline-flex items-center gap-1.5 hover:text-brand-gold transition-colors ${productsActive ? 'text-brand-gold font-semibold' : ''}" href="products.html" aria-haspopup="true"><span>Products</span>
-<svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg></a>
+<svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg></a>
 <div class="absolute top-full left-0 w-64 pt-2 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:translate-y-0 group-focus-within:pointer-events-auto transition-all duration-200 ease-out z-50">
 <div class="bg-pure-white rounded-xl shadow-luxury-lg border border-border-subtle p-3 space-y-1">
 ${dd}
@@ -291,6 +291,7 @@ ${li('request-a-quote.html', 'Request a Quote')}
 <a href="privacy.html">Privacy Policy</a>
 <a href="terms.html">Terms of Service</a>
 <a href="contact.html">Contact</a>
+<button type="button" class="ck-link" data-cookie-settings>Cookie settings</button>
 </div>
 </div>
 </div>
@@ -323,6 +324,19 @@ const LD = JSON.stringify(
 );
 
 // ---------- layout helpers ----------
+const OG_IMAGE = `${SITE.url}/img/og-image.png`;
+const SOCIAL = `<meta property="og:image" content="${OG_IMAGE}"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="ANDIVIDUM INC. Luxury Aluminum Structures"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:image" content="${OG_IMAGE}"/>`;
+const ICONS = (b) => `<link rel="icon" href="${b}favicon.ico" sizes="any"/>
+<link rel="icon" type="image/png" sizes="32x32" href="${b}favicon-32.png"/>
+<link rel="icon" type="image/png" sizes="16x16" href="${b}favicon-16.png"/>
+<link rel="apple-touch-icon" href="${b}apple-touch-icon.png"/>
+<meta name="theme-color" content="#121417"/>`;
+
 function head({ title, desc, file, depth = 0, noindex = false }) {
   const base = depth ? '../' : '';
   return `<!DOCTYPE html>
@@ -338,6 +352,8 @@ ${noindex ? '<meta name="robots" content="noindex"/>' : ''}
 <meta property="og:title" content="${title}"/>
 <meta property="og:description" content="${desc}"/>
 <meta property="og:url" content="${SITE.url}/${file}"/>
+${SOCIAL}
+${ICONS(base)}
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
@@ -373,7 +389,7 @@ const ctaBand = (title = 'Planning an outdoor room?', text = 'Tell us about your
 <div class="acts">${rfBtn('request-a-quote.html', 'Request a Quote')}${rfBtn(`tel:${SITE.tel}`, `Call ${SITE.phone}`, 'ghost')}</div>
 </div></div></section>`;
 
-const CHEV = '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>';
+const CHEV = '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"></path></svg>';
 const faqItem = (q, a) => `<div class="rf-faq-item">
 <button aria-expanded="false" class="faq-toggle" type="button"><span>${q}</span><span class="faq-icon transition-transform duration-300">${CHEV}</span></button>
 <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out px-6"><p>${a}</p></div></div>`;
@@ -391,7 +407,7 @@ const tick = '<span class="rf-tick"><svg fill="none" stroke="currentColor" viewB
 
 const SCRIPTS = (depth = 0, extra = []) => {
   const b = depth ? '../' : '';
-  return ['mobile-menu', 'header-shadow', 'faq', ...extra, 'site'].map((s) => `<script src="${b}js/${s}.js"></script>`).join('\n');
+  return ['mobile-menu', 'header-shadow', 'faq', ...extra, 'site', 'cookie-banner'].map((s) => `<script src="${b}js/${s}.js"></script>`).join('\n');
 };
 
 // Pages in the sub-folder need rewritten relative links.
@@ -400,7 +416,9 @@ function relocate(html, depth) {
   return html.replace(/(href|src)="(?!https?:|tel:|mailto:|#|\.\.\/|\/\/)([^"]+)"/g, '$1="../$2"');
 }
 
-function page({ file, active, title, desc, body, depth = 0, scripts = [], extraHead = '', noindex = false }) {
+const BASE_404 = '<script>(function(){var p=location.pathname;if(location.protocol==="file:")return;document.write(\'<base href="\'+(/\\/404\\.html$/.test(p)?p.replace(/404\\.html$/,""):"/")+\'">\');})()</script>';
+
+function page({ file, active, title, desc, body, depth = 0, scripts = [], extraHead = '', noindex = false, absolute = false }) {
   const html = `${head({ title, desc, file, depth, noindex })}
 <body class="rf text-ink font-sans-clean antialiased selection:bg-brand-gold selection:text-white">
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-brand-gold focus:text-button-text-on-gold focus:px-4 focus:py-2 focus:rounded-full">Skip to content</a>
@@ -413,7 +431,10 @@ ${extraHead}
 ${SCRIPTS(depth, scripts)}
 </body></html>
 `;
-  if (depth) {
+  if (absolute) {
+    // 404 can be served from any URL depth: a tiny script sets <base> (site root, or the file's folder when opened directly).
+    write(file, html.replace('<meta charset="utf-8"/>', '<meta charset="utf-8"/>\n' + BASE_404));
+  } else if (depth) {
     write(file, relocate(html, depth).replace(/\.\.\/\.\.\//g, '../'));
   } else {
     write(file, html);
@@ -791,6 +812,43 @@ legal('terms.html', 'terms', 'Terms of Service', 'Terms of Service', [
   ['Limitation of liability', 'We make reasonable efforts to keep the website accurate and available, but provide it as is, without warranties of any kind, to the extent permitted by law.'],
   ['Contact', `Questions about these terms can be sent to ${SITE.email}.`],
 ]);
+
+// 404 page (root-absolute links, not indexed)
+page({
+  file: '404.html',
+  active: 'none',
+  absolute: true,
+  noindex: true,
+  title: 'Page not found | ANDIVIDUM INC.',
+  desc: 'The page you are looking for could not be found.',
+  body: `<section class="rf-hero nf-hero" data-purpose="not-found-hero" id="hero">
+<div class="rf-hero-bg">
+<img alt="" class="absolute inset-0 w-full h-full object-cover object-center" src="hero-summer.jpg"/>
+<div class="rf-hero-shade"></div>
+</div>
+<div class="nf-ghost" aria-hidden="true">404</div>
+<div class="rf-container rf-hero-inner">
+<div class="rf-hero-text">
+<span class="rf-hero-pill" data-reveal>Error 404</span>
+<h1 data-split>This page <em>could not</em> be found</h1>
+<p data-reveal style="--d:.25s">The link may be broken or the page may have moved. Head back to the home page, or tell us about your project and we will take it from there.</p>
+<div class="rf-hero-actions" data-reveal style="--d:.4s">
+${rfBtn('index.html', 'Back to home')}${rfBtn('request-a-quote.html', 'Request a Quote', 'light')}
+</div>
+</div>
+<nav class="nf-card" aria-label="Helpful links" data-reveal style="--d:.5s">
+<h2>Where to next?</h2>
+<ul>
+<li><a href="products.html"><span>Products</span>${ARROW}</a></li>
+<li><a href="gallery.html"><span>Project Gallery</span>${ARROW}</a></li>
+<li><a href="about.html"><span>About</span>${ARROW}</a></li>
+<li><a href="how-it-works.html"><span>How It Works</span>${ARROW}</a></li>
+<li><a href="contact.html"><span>Contact</span>${ARROW}</a></li>
+</ul>
+</nav>
+</div>
+</section>`,
+});
 
 // ---------- sync index.html (header + footer only; the rest of the home page is hand-edited) ----------
 let idx = indexSrc;
