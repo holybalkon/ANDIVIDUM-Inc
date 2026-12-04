@@ -597,8 +597,12 @@ body.rf button.rf-btn.ghost{border:1px solid #0a0a0a}
 
 /* Footer logo: larger, no white backing */
 a.inline-block[aria-label*="Home"]>div.bg-pure-white\/95{background:transparent!important;padding:0!important;border-radius:0}
-a.inline-block[aria-label*="Home"]>div.bg-pure-white\/95 img{height:4rem}
-@media(min-width:768px){a.inline-block[aria-label*="Home"]>div.bg-pure-white\/95 img{height:5rem}}
+a.inline-block[aria-label*="Home"]>div.bg-pure-white\/95 img{height:6rem}
+@media(min-width:768px){a.inline-block[aria-label*="Home"]>div.bg-pure-white\/95 img{height:8rem}}
+
+/* Header logo: larger, overflows the pill slightly (logo has transparent margins) */
+.rf-header .rf-bar>a img{height:3.5rem;margin:-.25rem 0}
+@media(min-width:768px){.rf-header .rf-bar>a img{height:5rem;margin:-.5rem 0}}
 
 /* ==========================================================
    Contact page
@@ -778,3 +782,59 @@ a.inline-block[aria-label*="Home"]>div.bg-pure-white\/95 img{height:4rem}
 .nf-card a:hover{color:#C18A3E}
 .nf-card a svg{width:15px;height:15px;transition:transform .4s}
 .nf-card a:hover svg{transform:translateX(3px)}
+
+/* ==========================================================
+   CTA band: refined layout, depth and staged reveal
+   ========================================================== */
+.rf-cta{display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:center;
+  background:linear-gradient(135deg,#CB9446 0%,#C18A3E 45%,#AD7630 100%);
+  box-shadow:0 30px 60px -28px rgba(138,93,34,.55),inset 0 1px 0 rgba(255,255,255,.35);
+  padding:clamp(2rem,5vw,4.5rem)}
+.rf-cta::before{content:"";position:absolute;z-index:-1;right:-8%;top:50%;width:clamp(280px,44vw,560px);aspect-ratio:1;border-radius:50%;
+  border:1.5px solid rgba(22,18,12,.2);box-shadow:0 0 0 clamp(28px,4vw,56px) rgba(22,18,12,.045),0 0 0 clamp(56px,8vw,112px) rgba(22,18,12,.03);
+  transform:translateY(-44%) scale(.9);transition:transform 1.4s var(--rf-ease);pointer-events:none}
+.rf-cta.is-in::before{transform:translateY(-50%) scale(1)}
+.rf-cta::after{display:block;content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60% 90% at 0% 0%,rgba(255,255,255,.22),transparent 60%)}
+.rf-cta h2{max-width:22ch;margin:.75rem 0 0;letter-spacing:-.06em;line-height:1.08;font-size:clamp(2rem,4.2vw,3.4rem)}
+.rf-cta p.t{margin:1rem 0 0;max-width:32rem;font-size:1.05rem;line-height:1.6;opacity:.85}
+.rf-cta .acts{margin-top:2rem;gap:.75rem}
+.rf-cta .rf-btn{min-height:3.25rem;justify-content:center;box-shadow:0 10px 24px -12px rgba(10,10,10,.6)}
+.rf-cta .rf-btn:hover{transform:translateY(-2px)}
+.rf-cta .rf-btn.ghost{box-shadow:none;border-width:1.5px}
+.rf-cta .rf-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(min-width:900px){
+  .rf-cta{grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(2rem,5vw,5rem)}
+  .rf-cta>.rf-sub,.rf-cta>h2,.rf-cta>p.t{grid-column:1}
+  .rf-cta>.acts{grid-column:2;grid-row:1 / span 3;margin-top:0;flex-direction:column;align-items:stretch;min-width:17rem}
+}
+@media(max-width:560px){
+  .rf-cta .acts{flex-direction:column}
+  .rf-cta .rf-btn{width:100%}
+}
+/* staged reveal of the content once the band scrolls into view */
+html.js .rf-cta>*{opacity:0;transform:translateY(18px);transition:opacity .8s var(--rf-ease),transform .8s var(--rf-ease)}
+html.js .rf-cta.is-in>*{opacity:1;transform:none}
+html.js .rf-cta.is-in>:nth-child(2){transition-delay:.12s}
+html.js .rf-cta.is-in>:nth-child(3){transition-delay:.24s}
+html.js .rf-cta.is-in>:nth-child(4){transition-delay:.36s}
+@media(prefers-reduced-motion:reduce){
+  html.js .rf-cta>*{opacity:1;transform:none;transition:none}
+  .rf-cta::before{transform:translateY(-50%);transition:none}
+  .rf-cta .rf-btn:hover{transform:none}
+}
+
+/* ---------- Finishes viewer ---------- */
+.rf-fin-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.25rem 1rem;margin-bottom:1.25rem}
+.rf-fin-head span{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:#7d8189}
+.rf-fin-view{position:relative;margin:0 0 1.25rem;border-radius:1rem;overflow:hidden;aspect-ratio:3/2;background:#16181b}
+.rf-fin-view img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .3s ease}
+.rf-fin-view img.is-swap{opacity:0}
+.rf-fin-view figcaption{position:absolute;left:.75rem;bottom:.75rem;padding:.35rem .8rem;border-radius:999px;font-size:.8rem;font-weight:600;background:rgba(10,10,10,.65);color:#fff;backdrop-filter:blur(6px)}
+.rf-fin-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.rf-fin-btn{display:flex;align-items:center;gap:.75rem;padding:.6rem .8rem;border-radius:.9rem;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;text-align:left;cursor:pointer;transition:border-color .25s,background-color .25s}
+.rf-fin-btn:hover{background:rgba(255,255,255,.06)}
+.rf-fin-btn:focus-visible{outline:2px solid #C18A3E;outline-offset:2px}
+.rf-fin-btn[aria-checked="true"]{border-color:#C18A3E;background:rgba(193,138,62,.12)}
+.rf-fin-dot{width:2.5rem;height:2.5rem;border-radius:50%;border:1px solid rgba(255,255,255,.3);flex:none}
+@media (prefers-reduced-motion:reduce){.rf-fin-view img{transition:none}}
