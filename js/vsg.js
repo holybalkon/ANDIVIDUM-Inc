@@ -13,6 +13,17 @@
     layers.forEach(function(l,i){ l.classList.toggle('is-active',(3-i)===n); });
     scene.setAttribute('data-active',n);
   }
+  // Keep block height constant: equalise all panel texts to the tallest one
+  var paras=list.querySelectorAll('.vsg-panel p');
+  function equalise(){
+    var max=0;
+    paras.forEach(function(p){ p.style.minHeight=''; });
+    paras.forEach(function(p){ max=Math.max(max,p.offsetHeight); });
+    paras.forEach(function(p){ p.style.minHeight=max+'px'; });
+  }
+  equalise();
+  window.addEventListener('resize',equalise);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(equalise);
   var stage=scene.parentElement;
   if(window.matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){
     stage.addEventListener('mousemove',function(e){
