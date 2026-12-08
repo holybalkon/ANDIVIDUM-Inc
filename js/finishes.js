@@ -10,10 +10,14 @@
       img.classList.add("is-swap");
       setTimeout(function () {
         img.src = b.dataset.src;
-        img.alt = "Sliding glass system in " + b.dataset.name + ", " + b.dataset.ral;
-        cap.textContent = b.dataset.ral + " · " + b.dataset.name;
+        img.alt = (img.dataset.product || "Sliding glass system") + " in " + b.dataset.name + ", " + b.dataset.ral;
+        cap.textContent = b.dataset.ral + " \u00B7 " + b.dataset.name;
         img.classList.remove("is-swap");
       }, 150);
+    };
+    next.onerror = function () {
+      img.alt = (img.dataset.product || "Sliding glass system") + " in " + b.dataset.name + ", " + b.dataset.ral;
+      cap.textContent = b.dataset.ral + " \u00B7 " + b.dataset.name;
     };
     next.src = b.dataset.src;
   }
