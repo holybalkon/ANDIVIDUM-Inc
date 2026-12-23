@@ -365,7 +365,7 @@ ${ICONS(base)}
 </head>`;
 }
 
-function pageHero({ eyebrow, title, intro, img = 'hero-summer.jpg', crumbs = [], actions = '' }) {
+function pageHero({ eyebrow, title, intro, img = 'hero-summer.webp', crumbs = [], actions = '' }) {
   const trail = crumbs.length
     ? `<nav aria-label="Breadcrumb" class="rf-crumbs">${crumbs
         .map(([l, h], i) => `${i ? '<span aria-hidden="true">/</span>' : ''}${h ? `<a href="${h}">${l}</a>` : `<span aria-current="page">${l}</span>`}`)
@@ -823,7 +823,7 @@ page({
   desc: 'The page you are looking for could not be found.',
   body: `<section class="rf-hero nf-hero" data-purpose="not-found-hero" id="hero">
 <div class="rf-hero-bg">
-<img alt="" class="absolute inset-0 w-full h-full object-cover object-center" src="hero-summer.jpg"/>
+<img alt="" class="absolute inset-0 w-full h-full object-cover object-center" src="hero-summer.webp"/>
 <div class="rf-hero-shade"></div>
 </div>
 <div class="nf-ghost" aria-hidden="true">404</div>
