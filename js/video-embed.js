@@ -1,4 +1,4 @@
-// Click-to-load YouTube embeds (privacy-friendly: nothing loads from YouTube until the visitor presses play).
+// Click-to-load YouTube embeds. Preview images load from i.ytimg.com; the player (youtube-nocookie.com) loads only after the visitor presses play.
 (function () {
   document.querySelectorAll('[data-yt]').forEach(function (btn) {
     var id = encodeURIComponent(btn.getAttribute('data-yt'));

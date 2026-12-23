@@ -20,7 +20,8 @@ Yellow dashed boxes on the site (`data-todo`) are placeholders. Find them all be
 - Test results are described as product-specific and European. Nothing claims Canadian-standard compliance.
 
 ## Factory data (from "VD AluSysteme дані для сайту ANDIVIDUM.docx")
-- Factory photos: not published. VD must confirm in writing. Then put files in `img/partner/factory/` and run `node tools/partner-photos.mjs`.
+- Factory photos: 9 photos from `img/factory/` are on `partner.html`. They came from VD's public website. Get VD's written confirmation before publishing. To change the set, edit the list in `tools/partner-photos.mjs` and run `node tools/partner-photos.mjs`.
+- Video preview images load from i.ytimg.com when the page opens (before the visitor presses play). Mention YouTube in the privacy policy or switch back to no previews.
 - 4 videos are embedded on `partner.html` (click to load). Check the spoken language of each before publishing.
 - Only EN 1090-1 is VD's own certificate. ISO 9001 and QUALICOAT belong to the paint supplier Axalta and have expired, so they are not on the site. Ask VD for current copies.
 - Sound reduction of 8 mm laminated glass: site shows 33 dB (CE data sheet). VD's website says 36 dB. Ask VD.
