@@ -21,7 +21,7 @@ Yellow dashed boxes on the site (`data-todo`) are placeholders. Find them all be
 
 ## Factory data (from "VD AluSysteme дані для сайту ANDIVIDUM.docx")
 - Factory photos: 9 photos from `img/factory/` are on `partner.html`. They came from VD's public website. Get VD's written confirmation before publishing. To change the set, edit the list in `tools/partner-photos.mjs` and run `node tools/partner-photos.mjs`.
-- Video preview images load from i.ytimg.com when the page opens (before the visitor presses play). Mention YouTube in the privacy policy or switch back to no previews.
+- Video preview images load from i.ytimg.com when the page opens (before the visitor presses play). privacy.html now has a "Third-party content" section covering YouTube and Google Maps. Update its "Last updated" date before launch.
 - 4 videos are embedded on `partner.html` (click to load). Check the spoken language of each before publishing.
 - Only EN 1090-1 is VD's own certificate. ISO 9001 and QUALICOAT belong to the paint supplier Axalta and have expired, so they are not on the site. Ask VD for current copies.
 - Sound reduction of 8 mm laminated glass: site shows 33 dB (CE data sheet). VD's website says 36 dB. Ask VD.
@@ -36,4 +36,4 @@ Yellow dashed boxes on the site (`data-todo`) are placeholders. Find them all be
 
 ## Notes
 - `tools/build.mjs` is outdated (4 products, no VD text). Do not run it, it would overwrite the current pages.
-- The six stock-style gallery images are now labelled "Illustrative image / Design inspiration". Two are hotlinked from googleusercontent.com and should be downloaded locally.
+- The six stock-style gallery images are now labelled "Illustrative image / Design inspiration". Both are now local in img/gallery-illustrative/. Fonts are local too (onts/, css/fonts.css).
