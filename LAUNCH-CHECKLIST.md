@@ -44,3 +44,9 @@ Yellow dashed boxes on the site (`data-todo`) are placeholders. Find them all be
 - SunPro louvre angle was removed from the pergola page until VD answers (135 or 110 deg).
 - 'VSG' replaced by 'laminated glass' on all pages. Care text added to warranty.html.
 - Gallery: VD project photos are not placed yet. The page shows a note and a link to VD's gallery.
+
+## Hidden blocks (search for HIDDEN-UNTIL-FILLED)
+These blocks are wrapped in HTML comments until the data arrives. To publish one, delete the comment wrapper and change '[[' and ']]' back to '<!--' and '-->'.
+- warranty.html: warranty terms table (ANDIVIDUM terms).
+- products/aluminum-windows.html, glass-wall-systems.html, sliding-glass-systems.html: Technical data section (VD data).
+- gallery.html: 'Our installations in Canada' section (own photos) and the 'Project photos are being added' note (VD photos). The gallery intro text was changed to match.
