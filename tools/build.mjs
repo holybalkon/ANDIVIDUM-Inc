@@ -15,7 +15,7 @@ const write = (f, c) => {
 
 const SITE = {
   name: 'ANDIVIDUM INC.',
-  url: 'https://www.andividum.com',
+  url: 'https://andividum.com',
   phone: '(437) 970-0577',
   tel: '+14379700577',
   email: 'info@andividum.com',
