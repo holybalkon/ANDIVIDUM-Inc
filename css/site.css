@@ -865,7 +865,8 @@ html.js .rf-cta.is-in>:nth-child(4){transition-delay:.36s}
 .rf-pstrip h2{font-size:clamp(1.25rem,2vw,1.625rem);letter-spacing:-.02rem;line-height:1.25}
 .rf-pstrip p{color:var(--rf-muted);margin-top:.35rem;font-size:.95rem;line-height:1.55}
 .rf-logo-slot{display:flex;align-items:center;justify-content:center;min-width:11rem;min-height:5rem;padding:.75rem 1rem;border-radius:.75rem;background:#fff;border:1px solid var(--rf-line)}
-.rf-logo-slot img{max-height:3.25rem;max-width:100%;width:auto;height:auto;object-fit:contain}
+.rf-logo-slot img{height:2.75rem;max-width:100%;width:auto;object-fit:contain}
+.rf-logo-white{height:2.75rem;max-width:100%;width:auto;object-fit:contain;display:block}
 .rf-pillars{display:grid;gap:1rem;grid-template-columns:1fr}
 @media(min-width:768px){.rf-pillars{grid-template-columns:repeat(3,1fr)}}
 .rf-ptable{width:100%;border-collapse:collapse;font-size:.95rem}
@@ -889,3 +890,25 @@ html.js .rf-cta.is-in>:nth-child(4){transition-delay:.36s}
 .rf-media-slot[data-todo]{border:0}
 .rf-dark .rf-pillars .rf-card h3{color:var(--rf-ink)}
 .rf-dark .rf-pillars .rf-card p{color:var(--rf-muted)}
+
+/* Factory facts, video embeds, factory photos */
+.rf-facts{display:grid;gap:1rem;grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.rf-facts{grid-template-columns:repeat(4,1fr)}}
+.rf-fact{background:#f2f2f2;border-radius:1rem;padding:clamp(1.25rem,2.4vw,2rem);display:flex;flex-direction:column;gap:.5rem}
+.rf-fact b{font-size:clamp(1.75rem,3.4vw,2.75rem);letter-spacing:-.04rem;line-height:1.05;color:var(--rf-ink)}
+.rf-fact span{color:var(--rf-muted);font-size:.95rem;line-height:1.45}
+.rf-video-wrap{position:relative;aspect-ratio:16/9;border-radius:1rem;overflow:hidden;background:#121417}
+.rf-video{position:absolute;inset:0;width:100%;height:100%;display:flex;align-items:flex-end;gap:1rem;padding:1.25rem;text-align:left;color:#fff;background:linear-gradient(135deg,#1B1F24,#0a0a0a);cursor:pointer;border:0}
+.rf-video:hover .rf-video-play{background:#D39B4E}
+.rf-video:focus-visible{outline:3px solid #C18A3E;outline-offset:-3px}
+.rf-video-play{width:3.5rem;height:3.5rem;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#C18A3E;color:#16120C;flex:none;transition:background-color .3s}
+.rf-video-t{display:flex;flex-direction:column;gap:.2rem}
+.rf-video-t strong{font-size:1.05rem;line-height:1.25}
+.rf-video-t small{color:#a6aab1;font-size:.85rem;line-height:1.4}
+.rf-video-frame{position:absolute;inset:0;width:100%;height:100%;border:0}
+.rf-factory-photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:1rem;background:#f2f2f2}
+
+/* Multi-column data table (design loads) */
+.rf-ptable.cols th,.rf-ptable.cols td{width:auto}
+.rf-ptable.cols thead th{background:#ececec;font-size:.875rem}
+.rf-ptable.cols tbody th{width:auto;white-space:nowrap}

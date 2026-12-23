@@ -6,7 +6,7 @@ Yellow dashed boxes on the site (`data-todo`) are placeholders. Find them all be
 
 ## Needed from the client / VD
 1. VD Partner Portal access (logo, factory photos, production videos, history, catalogues, technical data, certificates).
-2. VD logo: save as `img/partner/vd-alusysteme-logo.png`, then run `node tools/partner-logo.mjs`. Use it unmodified.
+2. VD logo: done. `img/partner/vd-alusysteme-logo.svg` (light backgrounds) and `vd-alusysteme-logo-white.svg` (dark backgrounds). Use them unmodified. Ask VD to confirm these files match their official logo.
 3. ANDIVIDUM's own warranty terms for Canada (`warranty.html`).
 4. Verified technical values per product (`products/*.html`, "Technical data") and the climate table (`partner.html`).
 5. Certificates, each with the exact product tested and the European standard.
@@ -18,6 +18,20 @@ Yellow dashed boxes on the site (`data-todo`) are placeholders. Find them all be
 - Partnership wording is exactly: "Official Partner of VD AluSysteme Dietrich GmbH, Germany."
 - No text says customers get a warranty from VD. Warranty is ANDIVIDUM's.
 - Test results are described as product-specific and European. Nothing claims Canadian-standard compliance.
+
+## Factory data (from "VD AluSysteme дані для сайту ANDIVIDUM.docx")
+- Factory photos: not published. VD must confirm in writing. Then put files in `img/partner/factory/` and run `node tools/partner-photos.mjs`.
+- 4 videos are embedded on `partner.html` (click to load). Check the spoken language of each before publishing.
+- Only EN 1090-1 is VD's own certificate. ISO 9001 and QUALICOAT belong to the paint supplier Axalta and have expired, so they are not on the site. Ask VD for current copies.
+- Sound reduction of 8 mm laminated glass: site shows 33 dB (CE data sheet). VD's website says 36 dB. Ask VD.
+- SunPro louvre angle: website says 135 deg, 2026 catalogue says 110 deg. The product page shows a placeholder until VD answers.
+- ISO 14001 line (Axalta) says valid to 20 January 2027. Remove or refresh it after that date.
+- Not yet added from the document: Canadian snow/wind table by city, 106 gallery photos, warranty rules, care text, spelling rules ("inquiry", "-ize"), questions for VD (b2b@vd-alusysteme.de).
+
+## Canadian climate (partner.html)
+- The city load table is from the project document (Ontario SB-1 2024, Victoria and Burnaby 2025, BCBC 2018). It shows site loads, not VD capacity.
+- Confirm this sentence is true for ANDIVIDUM before publishing: "We size every structure for its own address, and a licensed professional engineer reviews the design where the local authority requires it."
+- Still open: whether VD glass has CAN/CGSB-12.1 test reports, and VD structural data a Canadian engineer can review.
 
 ## Notes
 - `tools/build.mjs` is outdated (4 products, no VD text). Do not run it, it would overwrite the current pages.
