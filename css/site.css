@@ -934,3 +934,21 @@ html.js .rf-cta.is-in>:nth-child(4){transition-delay:.36s}
 .rf-factory-fig .rf-factory-photo{display:block}
 .rf-factory-fig.wide .rf-factory-photo{aspect-ratio:21/9}
 .rf-factory-fig figcaption{margin-top:.6rem;font-size:.875rem;font-weight:500;color:var(--rf-muted)}
+/* Header: fit the full menu on one line between 1024px and 1279px */
+@media (min-width:1024px) and (max-width:1279px){
+.rf-header .rf-bar{padding-left:1rem;padding-right:.6rem}
+.rf-header .rf-bar>a img{height:3.5rem;margin:-.25rem 0}
+.rf-header nav[aria-label="Primary Navigation"]{font-size:12.5px;white-space:nowrap;margin-left:.75rem;margin-right:.75rem}
+.rf-header nav[aria-label="Primary Navigation"]>*{margin:0 .4rem!important;white-space:nowrap}
+.rf-header .rf-bar>div.md\:flex{gap:.6rem}
+.rf-header .rf-bar>div.md\:flex a[href^="tel:"] span.tracking-tight{display:none}
+.rf-header .rf-bar .rf-btn{padding:.5rem .9rem;font-size:.8rem;white-space:nowrap}
+.rf-header .rf-bar .rf-btn .ico{display:none}
+}
+@media (min-width:1280px){
+.rf-header nav[aria-label="Primary Navigation"]{font-size:13px;white-space:nowrap}
+.rf-header nav[aria-label="Primary Navigation"]>*{margin:0 .5rem!important;white-space:nowrap}
+.rf-header .rf-bar>div.md\:flex{gap:.8rem}
+.rf-header .rf-bar>div.md\:flex a[href^="tel:"]{font-size:.8rem}
+.rf-header .rf-bar .rf-btn{padding:.5rem 1rem;font-size:.85rem;white-space:nowrap}
+}

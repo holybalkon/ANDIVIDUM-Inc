@@ -37,3 +37,10 @@ Yellow dashed boxes on the site (`data-todo`) are placeholders. Find them all be
 ## Notes
 - `tools/build.mjs` is outdated (4 products, no VD text). Do not run it, it would overwrite the current pages.
 - The six stock-style gallery images are now labelled "Illustrative image / Design inspiration". Both are now local in img/gallery-illustrative/. Fonts are local too (onts/, css/fonts.css).
+
+## Updated after the improvement pass
+- Header menu now has Warranty and For Professionals (desktop and mobile). Check the header on a 1024 px wide screen.
+- Placeholders left (data-todo): warranty.html terms table (needs ANDIVIDUM decisions) and technical tables of aluminum-windows, glass-wall-systems, sliding-glass-systems, winter-garden-glazing (no data in the VD document).
+- SunPro louvre angle was removed from the pergola page until VD answers (135 or 110 deg).
+- 'VSG' replaced by 'laminated glass' on all pages. Care text added to warranty.html.
+- Gallery: VD project photos are not placed yet. The page shows a note and a link to VD's gallery.
